@@ -1,0 +1,531 @@
+/* stylelint-disable */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system: Editorial Social — magazine-grade typesetting on a modern social feed.
+   Paper-white surfaces, ink-black type, one professional blue accent. */
+
+@font-face {
+  font-family: 'PlayfairDisplay';
+  src: url('https://resource-static.cdn.bcebos.com/fonts/Playfair_Display.woff2') format('woff2');
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Compete identity — navy, gold, electric blue */
+    --compete-navy: 218 51% 16%;
+    --compete-gold: 45 100% 48%;
+    --compete-blue: 222 71% 49%;
+    --compete-surface: 0 0% 100%;
+    --compete-silver: 220 9% 74%;
+    --compete-bronze: 28 61% 45%;
+
+    --background: 0 0% 98%;
+    --foreground: 0 0% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 76% 95%;
+    --secondary-foreground: 224 76% 32%;
+
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 9% 38%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 220 45% 8%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 90%;
+    --input: 220 13% 88%;
+    --ring: 224 76% 48%;
+
+    --chart-1: 224 76% 48%;
+    --chart-2: 199 89% 48%;
+    --chart-3: 224 40% 30%;
+    --chart-4: 199 60% 70%;
+    --chart-5: 220 9% 55%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 7%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 95%;
+    --sidebar-accent-foreground: 224 76% 40%;
+    --sidebar-border: 220 13% 90%;
+    --sidebar-ring: 224 76% 48%;
+
+    --shadow-sm: 0 1px 2px hsl(220 20% 10% / 0.05);
+    --shadow-md: 0 8px 24px hsl(220 20% 10% / 0.08);
+    --tracking-tight: -0.02em;
+    --leading-body: 1.6;
+  }
+
+  .dark {
+
+    /* Compete identity — navy, gold, electric blue */
+    --compete-navy: 218 51% 16%;
+    --compete-gold: 45 100% 48%;
+    --compete-blue: 222 71% 49%;
+    --compete-surface: 218 40% 12%;
+    --compete-silver: 220 9% 74%;
+    --compete-bronze: 28 61% 45%;
+    --radius: 1rem;
+    --background: 222 24% 11%;
+    --foreground: 220 14% 94%;
+    --card: 222 22% 15%;
+    --card-foreground: 220 14% 94%;
+    --popover: 222 22% 15%;
+    --popover-foreground: 220 14% 94%;
+    --primary: 217 91% 62%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 222 20% 22%;
+    --secondary-foreground: 220 14% 94%;
+    --muted: 222 20% 19%;
+    --muted-foreground: 220 10% 66%;
+    --accent: 199 89% 55%;
+    --accent-foreground: 222 47% 8%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 18% 24%;
+    --input: 222 18% 26%;
+    --ring: 217 91% 62%;
+
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 8px 24px hsl(0 0% 0% / 0.45);
+
+    --chart-1: 217 91% 62%;
+    --chart-2: 199 89% 55%;
+    --chart-3: 220 14% 80%;
+    --chart-4: 199 60% 40%;
+    --chart-5: 220 10% 50%;
+
+    --sidebar-background: 222 24% 13%;
+    --sidebar-foreground: 220 14% 94%;
+    --sidebar-primary: 217 91% 62%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 222 20% 20%;
+    --sidebar-accent-foreground: 217 91% 70%;
+    --sidebar-border: 222 18% 22%;
+    --sidebar-ring: 217 91% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: var(--leading-body);
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+
+  /* Android WebView reports 100vh including the status-bar area, which leaves a
+     dead band above the header. Dynamic viewport units track the real viewport. */
+  @supports (min-height: 100dvh) {
+    .min-h-screen {
+      min-height: 100dvh;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'PlayfairDisplay', Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
+
+@layer components {
+  /* Signature: masthead rule — thick-over-thin double rule under headers and section titles */
+  .sig-masthead-rule {
+    border-top: 2px solid hsl(var(--foreground));
+    border-bottom: 1px solid hsl(var(--border));
+    height: 5px;
+  }
+
+  /* Small-caps letter-spaced meta line for timestamps, colleges and counts */
+  .ed-meta {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.68rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .ed-card {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 300ms ease-out, transform 300ms ease-out;
+  }
+
+  .ed-card-hover:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .ed-zoom-frame {
+    overflow: hidden;
+  }
+
+  .ed-zoom-frame > img,
+  .ed-zoom-frame > video {
+    display: block;
+    width: 100%;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ed-zoom-frame:hover > img {
+    transform: scale(1.03);
+  }
+
+  .ed-reveal {
+    animation: ed-reveal 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes ed-reveal {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .story-ring {
+    background: conic-gradient(from 180deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ed-reveal { animation: none; }
+    .ed-card,
+    .ed-zoom-frame > img { transition: none; }
+    html { scroll-behavior: auto; }
+  }
+}
+
+/* Full-screen video: the letterbox area must never reveal the feed behind it. */
+video:fullscreen,
+video:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000;
+}
+
+video::backdrop {
+  background-color: #000;
+}
+
+/* Edge-to-edge shell: the page surface must fill the viewport so no system
+   inset area is ever painted with a foreign colour. */
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+  }
+}
+
+/* Chat wallpaper — scattered graduation caps in MY CHUO blue on paper white.
+   Opacity stays low enough that message text always wins. */
+.chat-wallpaper {
+  background-color: hsl(var(--background));
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%232457D6' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' opacity='0.085'%3E%3Cg transform='translate(28 32) rotate(-10)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3Cg transform='translate(112 58) rotate(9) scale(0.85)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3Cg transform='translate(58 108) rotate(-7) scale(0.9)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3Cg transform='translate(136 132) rotate(13) scale(0.75)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3Cg transform='translate(96 16) rotate(4) scale(0.6)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+}
+
+.dark .chat-wallpaper {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' opacity='0.05'%3E%3Cg transform='translate(28 32) rotate(-10)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3Cg transform='translate(112 58) rotate(9) scale(0.85)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3Cg transform='translate(58 108) rotate(-7) scale(0.9)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3Cg transform='translate(136 132) rotate(13) scale(0.75)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3Cg transform='translate(96 16) rotate(4) scale(0.6)'%3E%3Cpath d='M0 -9 L12 -3.5 L0 2 L-12 -3.5 Z'/%3E%3Cpath d='M-6.5 0.5 v5.5 c0 2.6 2.9 4.6 6.5 4.6 s6.5-2 6.5-4.6 v-5.5'/%3E%3Cpath d='M12 -3.5 v8'/%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------------------------- chat bubble themes --------------------------- */
+
+.bubble-classic-own {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.bubble-classic-other {
+  background-color: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+.bubble-gradient-own {
+  background-image: linear-gradient(135deg, #2457d6 0%, #6d3be4 55%, #a855f7 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgb(109 59 228 / 0.55);
+}
+.bubble-gradient-other {
+  background-image: linear-gradient(135deg, #eef2ff 0%, #f5f0ff 100%);
+  color: #1e1b4b;
+  border: 1px solid rgb(109 59 228 / 0.18);
+}
+.dark .bubble-gradient-other {
+  background-image: linear-gradient(135deg, #1e1b4b 0%, #2a1f52 100%);
+  color: #e9e5ff;
+  border-color: rgb(168 85 247 / 0.28);
+}
+
+.bubble-floral-own {
+  background-color: #db2777;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='%23ffffff' fill-opacity='0.16'%3E%3Ccircle cx='14' cy='10' r='3.2'/%3E%3Ccircle cx='20' cy='14' r='3.2'/%3E%3Ccircle cx='14' cy='18' r='3.2'/%3E%3Ccircle cx='8' cy='14' r='3.2'/%3E%3Ccircle cx='14' cy='14' r='2.2'/%3E%3Ccircle cx='42' cy='38' r='3.2'/%3E%3Ccircle cx='48' cy='42' r='3.2'/%3E%3Ccircle cx='42' cy='46' r='3.2'/%3E%3Ccircle cx='36' cy='42' r='3.2'/%3E%3Ccircle cx='42' cy='42' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+  background-size: 56px 56px, 100% 100%;
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgb(219 39 119 / 0.45);
+}
+.bubble-floral-other {
+  background-color: #fff1f5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='%23db2777' fill-opacity='0.12'%3E%3Ccircle cx='14' cy='10' r='3.2'/%3E%3Ccircle cx='20' cy='14' r='3.2'/%3E%3Ccircle cx='14' cy='18' r='3.2'/%3E%3Ccircle cx='8' cy='14' r='3.2'/%3E%3Ccircle cx='14' cy='14' r='2.2'/%3E%3Ccircle cx='42' cy='38' r='3.2'/%3E%3Ccircle cx='48' cy='42' r='3.2'/%3E%3Ccircle cx='42' cy='46' r='3.2'/%3E%3Ccircle cx='36' cy='42' r='3.2'/%3E%3Ccircle cx='42' cy='42' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  color: #831843;
+  border: 1px solid rgb(244 114 182 / 0.35);
+}
+.dark .bubble-floral-other {
+  background-color: #3b0a22;
+  color: #fbcfe8;
+  border-color: rgb(244 114 182 / 0.3);
+}
+
+.bubble-nature-own {
+  background-image: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgb(5 150 105 / 0.45);
+}
+.bubble-nature-other {
+  background-color: #ecfdf5;
+  color: #064e3b;
+  border: 1px solid rgb(16 185 129 / 0.28);
+}
+.dark .bubble-nature-other {
+  background-color: #052e23;
+  color: #d1fae5;
+  border-color: rgb(16 185 129 / 0.25);
+}
+
+.bubble-glass-own {
+  background-color: rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.45);
+}
+.bubble-glass-other {
+  background-color: rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  color: #0f172a;
+  box-shadow: 0 8px 24px -12px rgb(15 23 42 / 0.25);
+}
+.dark .bubble-glass-other {
+  background-color: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.22);
+  color: #f8fafc;
+}
+
+.bubble-midnight-own {
+  background-image: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  border: 1px solid rgb(245 183 0 / 0.35);
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.6);
+}
+.bubble-midnight-other {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid rgb(15 23 42 / 0.12);
+}
+.dark .bubble-midnight-other {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border-color: rgb(245 183 0 / 0.22);
+}
+
+.bubble-colorful-own {
+  background-image: linear-gradient(120deg, #f59e0b 0%, #ef4444 35%, #8b5cf6 70%, #06b6d4 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 20px -8px rgb(139 92 246 / 0.55);
+}
+.bubble-colorful-other {
+  background-image: linear-gradient(120deg, #fef3c7 0%, #fce7f3 50%, #dbeafe 100%);
+  color: #1f2937;
+  border: 1px solid rgb(139 92 246 / 0.2);
+}
+.dark .bubble-colorful-other {
+  background-image: linear-gradient(120deg, #3b2a0a 0%, #3b0a2a 50%, #0a1f3b 100%);
+  color: #f3f4f6;
+  border-color: rgb(139 92 246 / 0.3);
+}
+
+.bubble-minimal-own {
+  background-color: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  border: 1px solid hsl(var(--primary) / 0.25);
+}
+.bubble-minimal-other {
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+/* ------------------------------ chat wallpapers ---------------------------- */
+
+.chat-wallpaper-plain {
+  background-color: hsl(var(--background));
+}
+.chat-wallpaper-dots {
+  background-color: hsl(var(--muted));
+  background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.chat-wallpaper-grid {
+  background-color: hsl(var(--background));
+  background-image: linear-gradient(hsl(var(--border) / 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.6) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.chat-wallpaper-sunset {
+  background-image: linear-gradient(160deg, #fde68a 0%, #fca5a5 45%, #c4b5fd 100%);
+}
+.dark .chat-wallpaper-sunset {
+  background-image: linear-gradient(160deg, #3b2a0a 0%, #3b0a1a 45%, #1e1b4b 100%);
+}
+.chat-wallpaper-forest {
+  background-image: linear-gradient(160deg, #d1fae5 0%, #a7f3d0 50%, #bae6fd 100%);
+}
+.dark .chat-wallpaper-forest {
+  background-image: linear-gradient(160deg, #052e23 0%, #064e3b 50%, #0c2a3b 100%);
+}
+.chat-wallpaper-midnight {
+  background-image: linear-gradient(160deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+}
+
+/* ------------------------------ like heart pop ----------------------------- */
+
+@keyframes like-heart-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+}
+.like-heart-pop {
+  animation: like-heart-pop 750ms ease-out forwards;
+}
+
+.like-heart-blue {
+  color: #2457d6;
+  fill: #2457d6;
+  filter: drop-shadow(0 0 10px rgb(255 255 255 / 0.6)) drop-shadow(0 2px 8px rgb(0 0 0 / 0.4));
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile / WebView hardening
+   Android WebView and mobile Chrome add behaviours that make a web app feel
+   unlike a native one: a grey flash on every tap, a 300ms click delay, font
+   inflation on wide layouts, and a long-press callout that fights custom
+   gestures. These rules remove that friction without touching any layout.
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Keep anchored scroll targets clear of the sticky mobile header. */
+    scroll-padding-top: calc(3.5rem + env(safe-area-inset-top));
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+    /* Stop the WebView from rubber-banding the whole page past its content. */
+    overscroll-behavior: none;
+  }
+
+  /* Remove the 300ms double-tap delay on every control. */
+  button,
+  a,
+  [role='button'],
+  input[type='checkbox'],
+  input[type='radio'],
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+
+  /* Long-press is a first-class gesture in chat. Suppress the native callout
+     and text selection so they do not compete with the message action sheet. */
+  .chat-pressable {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Horizontal scrollers (tables, tab strips) must not chain their scroll
+     into the page behind them. */
+  .scroll-x {
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

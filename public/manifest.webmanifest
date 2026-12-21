@@ -1,0 +1,25 @@
+{
+  "name": "MY CHUO",
+  "short_name": "MY CHUO",
+  "description": "Tanzania's student social network \u2014 connect with students from colleges and universities across the country.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2a6b",
+  "icons": [
+    {
+      "src": "https://miaoda-conversation-file.s3cdn.medo.dev/user-fu1zky7fqsxs/app-fu21n1tg31tt/20261219/file_000000007260821188f972860c897d55.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://miaoda-conversation-file.s3cdn.medo.dev/user-fu1zky7fqsxs/app-fu21n1tg31tt/20261219/file_000000007260821188f972860c897d55.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

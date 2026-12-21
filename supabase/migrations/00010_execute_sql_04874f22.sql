@@ -1,0 +1,1 @@
+CREATE TEMPORARY TABLE _t AS SELECT gen_random_uuid() AS id;
