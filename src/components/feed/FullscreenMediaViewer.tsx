@@ -220,7 +220,7 @@ export function FullscreenMediaViewer({
           <Heart
             key={burst.id}
             aria-hidden
-            className="like-heart-pop like-heart-blue pointer-events-none absolute z-20 h-24 w-24"
+            className="like-heart-pop like-heart-red pointer-events-none absolute z-20 h-24 w-24"
             style={{ left: burst.x, top: burst.y }}
           />
         ))}
@@ -259,7 +259,7 @@ export function FullscreenMediaViewer({
               aria-label={liked ? 'Unlike post' : 'Like post'}
               className="flex flex-col items-center gap-0.5 text-white"
             >
-              <Heart className={cn('h-7 w-7', liked && 'fill-current text-primary')} />
+              <Heart className={cn('h-7 w-7', liked && 'fill-current text-like')} />
               <span className="text-[11px] font-semibold">{compactNumber(likeCount)}</span>
             </button>
             <button

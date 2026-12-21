@@ -49,6 +49,9 @@
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
+    /* Classic Red #EF4444 — reserved for the active like state. */
+    --like: 0 84% 60%;
+
     --border: 220 13% 90%;
     --input: 220 13% 88%;
     --ring: 224 76% 48%;
@@ -100,6 +103,9 @@
     --accent-foreground: 222 47% 8%;
     --destructive: 0 65% 55%;
     --destructive-foreground: 0 0% 100%;
+
+    /* Classic Red #EF4444 — reserved for the active like state. */
+    --like: 0 84% 60%;
     --border: 222 18% 24%;
     --input: 222 18% 26%;
     --ring: 217 91% 62%;
@@ -470,10 +476,10 @@ video::backdrop {
   animation: like-heart-pop 750ms ease-out forwards;
 }
 
-.like-heart-blue {
-  color: #2457d6;
-  fill: #2457d6;
-  filter: drop-shadow(0 0 10px rgb(255 255 255 / 0.6)) drop-shadow(0 2px 8px rgb(0 0 0 / 0.4));
+.like-heart-red {
+  color: hsl(var(--like));
+  fill: hsl(var(--like));
+  filter: drop-shadow(0 0 10px rgb(255 255 255 / 0.55)) drop-shadow(0 2px 8px rgb(0 0 0 / 0.45));
 }
 
 /* ---------------------------------------------------------------------------

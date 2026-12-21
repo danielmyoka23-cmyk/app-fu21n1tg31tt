@@ -263,7 +263,7 @@ export function PostCard({
             <Heart
               key={burst.id}
               aria-hidden
-              className="like-heart-pop like-heart-blue pointer-events-none absolute left-1/2 top-1/2 z-10 h-24 w-24"
+              className="like-heart-pop like-heart-red pointer-events-none absolute left-1/2 top-1/2 z-10 h-24 w-24"
             />
           ))}
           <div
@@ -304,7 +304,7 @@ export function PostCard({
             <Heart
               key={burst.id}
               aria-hidden
-              className="like-heart-pop like-heart-blue pointer-events-none absolute z-10 h-20 w-20"
+              className="like-heart-pop like-heart-red pointer-events-none absolute z-10 h-20 w-20"
               style={{ left: burst.x, top: burst.y }}
             />
           ))}
@@ -346,10 +346,15 @@ export function PostCard({
           size="sm"
           onClick={handleLike}
           disabled={busyLike}
-          className={cn('gap-1.5 px-2', liked && 'text-primary')}
+          className="gap-1.5 px-2"
           aria-label={liked ? 'Unlike post' : 'Like post'}
         >
-          <Heart className={cn('h-5 w-5 transition-transform', liked && 'fill-current scale-110')} />
+          <Heart
+            className={cn(
+              'h-5 w-5 transition-transform',
+              liked && 'fill-current text-like scale-110',
+            )}
+          />
           <span className="text-xs font-medium">{compactNumber(likeCount)}</span>
         </Button>
         <Button
