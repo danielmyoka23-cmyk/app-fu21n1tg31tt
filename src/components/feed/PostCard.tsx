@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Bookmark,
@@ -29,7 +29,6 @@ import { UserAvatar } from '@/components/user/UserAvatar';
 import { VerifiedBadge } from '@/components/user/VerifiedBadge';
 import { ReportDialog } from '@/components/common/ReportDialog';
 import { MusicPlayer } from '@/components/feed/MusicPlayer';
-import { ImageLightbox, type LightboxImage } from '@/components/feed/ImageLightbox';
 import { VideoPlayer } from '@/components/feed/VideoPlayer';
 import { VideoViewersSheet } from '@/components/feed/VideoViewersSheet';
 import { ShareDialog } from '@/components/feed/ShareDialog';
@@ -93,36 +92,8 @@ export function PostCard({
   const [downloadProgress, setDownloadProgress] = useState(0);
   const [downloaded, setDownloaded] = useState(false);
   const [viewerOpen, setViewerOpen] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const tapTimer = useRef<number | null>(null);
-
-  // A single tap keeps the existing post viewer; a second tap inside 250ms opens
-  // the zoomable image viewer instead. The timer is what separates the two, and
-  // it never touches the like action.
-  const handleImageTap = () => {
-    if (tapTimer.current) {
-      window.clearTimeout(tapTimer.current);
-      tapTimer.current = null;
-      setLightboxOpen(true);
-      return;
-    }
-    tapTimer.current = window.setTimeout(() => {
-      tapTimer.current = null;
-      setViewerOpen(true);
-    }, 250);
-  };
 
   const isOwn = post.is_mine ?? profile?.id === post.author_id;
-  const lightboxImages: LightboxImage[] = post.media_url
-    ? [
-        {
-          url: post.media_url,
-          alt: post.is_anonymous
-            ? 'Image posted anonymously'
-            : `Post by ${post.author?.username ?? 'a student'}`,
-        },
-      ]
-    : [];
   const canSeeViewers = isOwn || profile?.role === 'owner';
 
   const handleLike = async () => {
@@ -288,19 +259,33 @@ export function PostCard({
 
       {post.media_url && post.media_type === 'image' ? (
         <div className="relative bg-muted">
-          <button
-            type="button"
-            onClick={handleImageTap}
-            className="block w-full"
-            aria-label="Open image full screen"
+          {bursts.map((burst) => (
+            <Heart
+              key={burst.id}
+              aria-hidden
+              className="like-heart-pop like-heart-blue pointer-events-none absolute left-1/2 top-1/2 z-10 h-24 w-24"
+            />
+          ))}
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label="Post image. Double-tap to like, tap to open full screen."
+            onPointerUp={(event) => onPointerUp(event, { onSingleTap: () => setViewerOpen(true) })}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                setViewerOpen(true);
+              }
+            }}
+            className="block w-full cursor-pointer touch-manipulation"
           >
             <img decoding="async"
               src={post.media_url}
-              alt={post.content ? `Post by ${post.author?.username}` : 'Post image'}
+              alt={post.is_anonymous ? 'Image posted anonymously' : post.content ? `Post by ${post.author?.username}` : 'Post image'}
               loading="lazy"
               className="block max-h-[70dvh] w-full bg-muted object-contain"
             />
-          </button>
+          </div>
           <Button
             variant="ghost"
             size="icon"
@@ -524,12 +509,6 @@ export function PostCard({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <ImageLightbox
-        images={lightboxImages}
-        startIndex={0}
-        open={lightboxOpen}
-        onOpenChange={setLightboxOpen}
-      />
     </article>
   );
 }

@@ -51,6 +51,7 @@ export function useDoubleTapLike({
   const lastTap = useRef(0);
   const lastTapPos = useRef({ x: 0, y: 0 });
   const seq = useRef(0);
+  const singleTapTimer = useRef<number | null>(null);
   const likedRef = useRef(liked);
   likedRef.current = liked;
 
@@ -92,10 +93,16 @@ export function useDoubleTapLike({
   }, []);
 
   const onPointerUp = useCallback(
-    (event: React.PointerEvent<HTMLElement>) => {
-      // Never treat a tap on a control as a like gesture.
+    (
+      event: React.PointerEvent<HTMLElement>,
+      options?: { onSingleTap?: () => void },
+    ) => {
+      const singleTap = options?.onSingleTap;
       const target = event.target as HTMLElement | null;
-      if (target?.closest('button, a, input, textarea, select, [role="button"]')) return;
+      const control = target?.closest('button, a, input, textarea, select, [role="button"]');
+      // A tap on a nested control is never a like gesture. The gesture surface
+      // itself may carry role="button", so it is exempt from that rule.
+      if (control && control !== event.currentTarget) return;
 
       const now = Date.now();
       const dist = Math.hypot(
@@ -105,6 +112,10 @@ export function useDoubleTapLike({
 
       if (now - lastTap.current < DOUBLE_TAP_MS && dist < 40) {
         lastTap.current = 0;
+        if (singleTapTimer.current) {
+          window.clearTimeout(singleTapTimer.current);
+          singleTapTimer.current = null;
+        }
         event.preventDefault();
         lockVideoSeeking(event.currentTarget);
         const rect = event.currentTarget.getBoundingClientRect();
@@ -112,6 +123,13 @@ export function useDoubleTapLike({
       } else {
         lastTap.current = now;
         lastTapPos.current = { x: event.clientX, y: event.clientY };
+        if (singleTap) {
+          if (singleTapTimer.current) window.clearTimeout(singleTapTimer.current);
+          singleTapTimer.current = window.setTimeout(() => {
+            singleTapTimer.current = null;
+            singleTap();
+          }, DOUBLE_TAP_MS);
+        }
       }
     },
     [trigger, lockVideoSeeking],

@@ -22,6 +22,7 @@ import { renderImage, renderVideo } from '@/lib/mediaProcessing';
 import { resolveFilterCss, STUDIO_EFFECTS, STUDIO_FILTERS } from '@/components/create/filters';
 import { MusicPicker, type MusicSelection } from '@/components/feed/MusicPicker';
 import { MusicPlayer } from '@/components/feed/MusicPlayer';
+import { AnonymousToggle } from '@/components/feed/AnonymousToggle';
 import type { GalleryItem } from '@/components/create/MediaGallery';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -565,31 +566,8 @@ export function StudioEditor({
           </p>
         ) : null}
         {step === 'publish' && intent === 'post' ? (
-          <div className="mb-2 flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5">
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-white">Post anonymously</p>
-              <p className="text-[11px] leading-snug text-white/60">
-                Your name and photo stay hidden. Only the MY CHUO team can see who posted.
-              </p>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={anonymous}
-              aria-label="Post anonymously"
-              onClick={() => setAnonymous((prev) => !prev)}
-              className={cn(
-                'relative h-6 w-11 shrink-0 rounded-full transition-colors',
-                anonymous ? 'bg-primary' : 'bg-white/25',
-              )}
-            >
-              <span
-                className={cn(
-                  'absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform',
-                  anonymous ? 'translate-x-[22px]' : 'translate-x-0.5',
-                )}
-              />
-            </button>
+          <div className="mb-2">
+            <AnonymousToggle checked={anonymous} onChange={setAnonymous} tone="dark" />
           </div>
         ) : null}
         {step === 'edit' ? (

@@ -15,6 +15,7 @@ import { createPost, uploadMedia } from '@/services/api';
 import { generateVideoThumbnail, thumbnailFile } from '@/lib/videoThumbnail';
 import { MusicPicker, type MusicSelection } from '@/components/feed/MusicPicker';
 import { MusicPlayer } from '@/components/feed/MusicPlayer';
+import { AnonymousToggle } from '@/components/feed/AnonymousToggle';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
@@ -287,32 +288,7 @@ export function CreatePostDialog({
           </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3 py-2.5">
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-foreground">Post anonymously</p>
-              <p className="text-[11px] leading-snug text-muted-foreground">
-                Your name and photo stay hidden. Only the MY CHUO team can see who posted.
-              </p>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={anonymous}
-              aria-label="Post anonymously"
-              onClick={() => setAnonymous((prev) => !prev)}
-              className={cn(
-                'relative h-6 w-11 shrink-0 rounded-full transition-colors',
-                anonymous ? 'bg-primary' : 'bg-border',
-              )}
-            >
-              <span
-                className={cn(
-                  'absolute top-0.5 h-5 w-5 rounded-full bg-card shadow-sm transition-transform',
-                  anonymous ? 'translate-x-[22px]' : 'translate-x-0.5',
-                )}
-              />
-            </button>
-          </div>
+          <AnonymousToggle checked={anonymous} onChange={setAnonymous} />
 
           <DialogFooter className="shrink-0 gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
