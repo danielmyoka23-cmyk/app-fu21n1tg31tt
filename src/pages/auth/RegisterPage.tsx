@@ -155,7 +155,7 @@ export default function RegisterPage() {
       return;
     }
 
-    const code = (data as { ?: string } | null)?.verification_code ?? '';
+const code = (data as { verification_code?: string } | null)?.verification_code ?? '';
     sessionStorage.setItem(PENDING_KEY, JSON.stringify({ email: cleanEmail, code }));
     setSubmitting(false);
     toast.success('Account created. Verify your email to continue.');
