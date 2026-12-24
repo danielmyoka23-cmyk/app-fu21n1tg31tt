@@ -73,21 +73,23 @@ const STORY_SELECT = `*, author:profiles!stories_author_id_fkey(${AUTHOR_FIELDS}
 const toHex = (value: string) =>
   Array.from(new TextEncoder().encode(value), (b) => b.toString(16).padStart(2, '0')).join('');
 
+const MEDIA_WORKER_URL = 'https://media-upload.mychuo.workers.dev';
+
 export async function uploadMedia(bucket: string, userId: string, file: File): Promise<string> {
   const dot = file.name.lastIndexOf('.');
   const stem = dot > 0 ? file.name.slice(0, dot) : file.name;
   const ext = dot > 0 ? file.name.slice(dot) : '';
   const safeName = `${toHex(stem)}${ext}`;
-  const path = `${userId}/${Date.now()}-${safeName}`;
+  const path = `${bucket}/${userId}/${Date.now()}-${safeName}`;
 
-  const { data, error } = await supabase.storage.from(bucket).upload(path, file, {
-    contentType: file.type,
-    upsert: false,
+  const res = await fetch(`${MEDIA_WORKER_URL}/${path}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+    body: file,
   });
-  if (error) throw error;
+  if (!res.ok) throw new Error(`Upload failed (${res.status})`);
 
-  const { data: urlData } = supabase.storage.from(bucket).getPublicUrl(data.path);
-  return urlData.publicUrl;
+  return `${MEDIA_WORKER_URL}/${path}`;
 }
 
 /* ------------------------------- colleges ------------------------------- */

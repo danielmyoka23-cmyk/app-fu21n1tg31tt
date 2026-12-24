@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">My Chuo</string>
+    <string name="title_activity_main">My Chuo</string>
+    <string name="package_name">com.mychuo.app</string>
+    <string name="custom_url_scheme">com.mychuo.app</string>
+</resources>

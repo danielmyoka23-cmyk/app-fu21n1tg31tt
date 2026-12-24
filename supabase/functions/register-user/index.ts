@@ -12,6 +12,43 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
 
+const sendVerificationEmail = async (email: string, code: string) => {
+  const apiKey = Deno.env.get('BREVO_API_KEY');
+  const fromName = Deno.env.get('BREVO_FROM_NAME');
+  const fromEmail = Deno.env.get('BREVO_FROM_EMAIL');
+
+  if (!apiKey || !fromName || !fromEmail) {
+    console.error('Brevo email configuration is incomplete.');
+    return false;
+  }
+
+  try {
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        sender: { name: fromName, email: fromEmail },
+        to: [{ email }],
+        subject: 'Your Miaoda verification code',
+        htmlContent: `<p>Your Miaoda verification code is <strong>${code}</strong>.</p><p>This code expires in 10 minutes.</p>`,
+      }),
+    });
+
+    if (!response.ok) {
+      console.error('Brevo email error:', response.status, await response.text());
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error('Brevo email error:', error);
+    return false;
+  }
+};
+
 const USERNAME_RE = /^[a-zA-Z0-9_]{3,30}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -95,12 +132,17 @@ Deno.serve(async (req) => {
       return json({ error: 'Account created but the verification code could not be issued.' }, 500);
     }
 
+    const emailSent = await sendVerificationEmail(cleanEmail, code);
+
     return json({
       success: true,
       user_id: created.user.id,
       email: cleanEmail,
-      verification_code: code,
       expires_at: expiresAt,
+      email_sent: emailSent,
+      message: emailSent
+        ? 'Email delivery is configured and the verification email was sent.'
+        : 'Email delivery is not configured or failed.',
     });
   } catch (err) {
     return json({ error: err instanceof Error ? err.message : 'Unexpected error' }, 500);

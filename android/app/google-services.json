@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "957634127173",
+    "project_id": "mychuo-e48b4",
+    "storage_bucket": "mychuo-e48b4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:957634127173:android:9be44e5f9713c553ae4a2c",
+        "android_client_info": {
+          "package_name": "com.mychuo.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUE1R1-8PqVAIO3rMVUBmE_UmSP2_59AA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

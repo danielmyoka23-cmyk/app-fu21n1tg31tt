@@ -1,5 +1,6 @@
 import * as Sentry from "@sentry/react";
 import { createRoot } from "react-dom/client";
+import { PushNotifications } from "@capacitor/push-notifications";
 import App from "./App.tsx";
 import { AppWrapper } from "./components/common/PageMeta.tsx";
 import "./index.css";
@@ -7,6 +8,19 @@ import "./index.css";
 Sentry.init({
   dsn: import.meta.env['VITE_SENTRY_DSN'] as string | undefined,
   environment: import.meta.env.MODE,
+});
+
+PushNotifications.requestPermissions().then((result) => { 
+  if (result.receive === "granted") {
+    PushNotifications.register();
+  }
+});
+
+PushNotifications.addListener("registration", (token) => {
+});
+
+PushNotifications.addListener("registrationError", (error) => {
+  alert("ERROR: " + JSON.stringify(error));
 });
 
 createRoot(document.getElementById("root")!).render(

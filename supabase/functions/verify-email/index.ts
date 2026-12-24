@@ -12,6 +12,43 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
 
+const sendVerificationEmail = async (email: string, code: string) => {
+  const apiKey = Deno.env.get('BREVO_API_KEY');
+  const fromName = Deno.env.get('BREVO_FROM_NAME');
+  const fromEmail = Deno.env.get('BREVO_FROM_EMAIL');
+
+  if (!apiKey || !fromName || !fromEmail) {
+    console.error('Brevo email configuration is incomplete.');
+    return false;
+  }
+
+  try {
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        sender: { name: fromName, email: fromEmail },
+        to: [{ email }],
+        subject: 'Your Miaoda verification code',
+        htmlContent: `<p>Your Miaoda verification code is <strong>${code}</strong>.</p><p>This code expires in 10 minutes.</p>`,
+      }),
+    });
+
+    if (!response.ok) {
+      console.error('Brevo email error:', response.status, await response.text());
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error('Brevo email error:', error);
+    return false;
+  }
+};
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
@@ -39,10 +76,20 @@ Deno.serve(async (req) => {
     if (resend) {
       const newCode = String(Math.floor(100000 + Math.random() * 900000));
       const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
-      await admin
+      const { error: codeError } = await admin
         .from('email_verifications')
         .upsert({ user_id: profile.id, code: newCode, expires_at: expiresAt }, { onConflict: 'user_id' });
-      return json({ success: true, verification_code: newCode, expires_at: expiresAt });
+      if (codeError) return json({ success: true, expires_at: expiresAt });
+
+      const emailSent = await sendVerificationEmail(cleanEmail, newCode);
+      return json({
+        success: true,
+        expires_at: expiresAt,
+        email_sent: emailSent,
+        message: emailSent
+          ? 'Email delivery is configured and the verification email was sent.'
+          : 'Email delivery is not configured or failed.',
+      });
     }
 
     const cleanCode = String(code ?? '').trim();
